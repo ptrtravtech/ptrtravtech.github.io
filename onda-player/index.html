@@ -43,9 +43,10 @@
     header p { margin-top: 8px; font-size: 0.95rem; opacity: 0.88; }
     .lang-switch {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      padding: 20px 24px;
+      gap: 10px;
+      padding: 16px 20px;
       background: var(--card);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -53,13 +54,13 @@
       z-index: 100;
     }
     .lang-btn {
-      padding: 8px 22px;
+      padding: 7px 18px;
       border-radius: 999px;
       border: 2px solid var(--primary-light);
       background: transparent;
       color: var(--primary-mid);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -91,12 +92,12 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--primary-dark);
-      border-left: 4px solid var(--primary-light);
-      padding-left: 14px;
+      border-inline-start: 4px solid var(--primary-light);
+      padding-inline-start: 14px;
       margin-bottom: 16px;
     }
     p { margin-bottom: 12px; color: var(--text); }
-    ul, ol { padding-left: 22px; margin-bottom: 12px; }
+    ul, ol { padding-inline-start: 22px; margin-bottom: 12px; }
     li { margin-bottom: 6px; }
     .card {
       background: var(--card);
@@ -119,7 +120,7 @@
       padding: 2px 10px;
       font-size: 0.8rem;
       font-weight: 600;
-      margin-right: 6px;
+      margin-inline-end: 6px;
     }
     .tag.green { background: #E8F5E9; color: #1B5E20; }
     .tag.red { background: #FFEBEE; color: #B71C1C; }
@@ -135,7 +136,7 @@
       background: var(--primary-dark);
       color: #fff;
       padding: 10px 14px;
-      text-align: left;
+      text-align: start;
       font-weight: 600;
     }
     td {
@@ -146,8 +147,8 @@
     tr:nth-child(even) td { background: #F3F4FA; }
     .highlight {
       background: #E8EAF6;
-      border-left: 4px solid var(--primary-light);
-      border-radius: 0 8px 8px 0;
+      border-inline-start: 4px solid var(--primary-light);
+      border-radius: 8px;
       padding: 14px 18px;
       margin-bottom: 16px;
       font-size: 0.95rem;
@@ -181,14 +182,17 @@
 </header>
 
 <div class="lang-switch">
-  <button class="lang-btn active" onclick="switchLang('en', this)">English</button>
-  <button class="lang-btn" onclick="switchLang('zh', this)">中文</button>
+  <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">English</button>
+  <button class="lang-btn" data-lang="pt" onclick="switchLang('pt')">Português</button>
+  <button class="lang-btn" data-lang="es" onclick="switchLang('es')">Español</button>
+  <button class="lang-btn" data-lang="ar" onclick="switchLang('ar')">العربية</button>
+  <button class="lang-btn" data-lang="zh" onclick="switchLang('zh')">中文</button>
 </div>
 
 <!-- ==============================
-     ENGLISH VERSION
+     ENGLISH VERSION (DEFAULT)
      ============================== -->
-<div id="lang-en" class="lang-section active">
+<div id="lang-en" class="lang-section active" dir="ltr" lang="en">
   <div class="container">
 
     <div class="version-bar">
@@ -343,7 +347,7 @@
         <li><strong>Opt-out of personalized ads:</strong> Go to your device's <strong>Settings → Privacy → Ads</strong> to reset or delete your Advertising ID.</li>
         <li><strong>Revoke permissions:</strong> You may revoke storage, media, or notification permissions at any time in your Android system settings.</li>
       </ul>
-      <p>Residents of the <strong>European Economic Area (EEA)</strong> have additional rights under GDPR, including the right to object to processing and the right to data portability. Residents of <strong>California (USA)</strong> have rights under the CCPA, including the right to know and the right to opt out of the sale of personal information (we do not sell personal information). Residents of <strong>Brazil</strong> have rights under the LGPD.</p>
+      <p>Residents of <strong>Brazil</strong> have rights under the <strong>LGPD</strong> (confirmation, access, correction, anonymization, deletion, and consent revocation). Residents of <strong>India</strong> have rights under the <strong>DPDP Act</strong> (access, correction, erasure, and grievance redressal). Residents of the <strong>Middle East &amp; North Africa</strong> (including Saudi Arabia PDPL and UAE PDPL), the <strong>EEA (GDPR)</strong>, and <strong>California (CCPA)</strong> have applicable rights under their local data protection laws. We do not sell personal information.</p>
       <p>To exercise any of these rights, contact us at <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>. We will respond within 30 days.</p>
     </section>
 
@@ -373,9 +377,528 @@
 </div>
 
 <!-- ==============================
+     PORTUGUESE VERSION (BRASIL / LGPD)
+     ============================== -->
+<div id="lang-pt" class="lang-section" dir="ltr" lang="pt">
+  <div class="container">
+
+    <div class="version-bar">
+      📄 Versão: <span>1.0</span> &nbsp;|&nbsp; Data de vigência: <span>5 de dezembro de 2026</span> &nbsp;|&nbsp; Aplicativo: <span>Onda Player</span> &nbsp;|&nbsp; Desenvolvedor: <span>PtrtravTech</span>
+    </div>
+
+    <section>
+      <h2>1. Introdução</h2>
+      <p>Bem-vindo ao <strong>Onda Player</strong> (<code>com.ptrtravtech.ondaplayer</code>), desenvolvido pela <strong>PtrtravTech</strong>. Respeitamos sua privacidade e estamos comprometidos em proteger seus dados pessoais. Esta Política de Privacidade explica quais informações coletamos, como as utilizamos e quais são os seus direitos.</p>
+      <p>Ao baixar ou usar o Onda Player, você concorda com os termos descritos nesta política. Caso não concorde, não utilize o aplicativo.</p>
+      <div class="highlight">
+        <strong>Resumo principal:</strong> O Onda Player é um reprodutor de mídia focado em uso offline. Suas músicas, vídeos, playlists, arquivos do Cofre Privado, notas pessoais e análises de áudio por IA no dispositivo (separação vocal, detecção de BPM/tom/acordes e extração de MIDI) são processados e armazenados <strong>somente no seu aparelho</strong>. Nunca enviamos seus arquivos de mídia ou conteúdo do Cofre Privado para servidores da PtrtravTech. Utilizamos serviços de terceiros (Firebase e Google AdMob) que podem coletar dados limitados de uso, diagnóstico e publicidade conforme descrito abaixo.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Informações que Coletamos</h2>
+
+      <div class="card">
+        <h3><span class="tag green">Somente Local</span> Mídia, Playlists e Cofre Privado — Armazenados no Dispositivo</h3>
+        <p>Os dados abaixo são acessados ou criados exclusivamente no seu aparelho. A PtrtravTech não coleta, não envia nem tem acesso a esses dados:</p>
+        <ul>
+          <li><strong>Biblioteca de mídia local</strong>: arquivos de áudio, vídeo e imagem armazenados no seu aparelho que você escolhe escanear, reproduzir, organizar em playlists, compartilhar ou excluir (a exclusão de arquivos exige sua confirmação explícita e permissão do sistema Android)</li>
+          <li><strong>Cofre Privado e Notas</strong>: arquivos de mídia criptografados, notas/diários privados e o hash do seu PIN armazenados no armazenamento privado do aplicativo; a PtrtravTech não pode acessar seu Cofre nem recuperar um PIN esquecido</li>
+          <li><strong>Preferências do aplicativo</strong>: playlists, favoritos, histórico de reprodução, equalizador/efeitos sonoros, idioma e tema</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag green">IA no Dispositivo</span> Estúdio Musical — 100% Local e Offline</h3>
+        <p>O Onda Player oferece ferramentas offline de análise musical, incluindo separação de voz/acompanhamento por IA, reconhecimento de BPM e acordes e transcrição de áudio para MIDI.</p>
+        <ul>
+          <li>Todos os modelos de IA são executados <strong>inteiramente no seu aparelho</strong> (via LiteRT / ONNX Runtime / sherpa-onnx).</li>
+          <li>Seus arquivos de áudio <strong>nunca são enviados</strong> para a PtrtravTech ou qualquer servidor na nuvem para análise ou separação.</li>
+          <li>Se você optar por usar a separação vocal, o aplicativo baixa os pesos do modelo de código aberto uma única vez via HTTPS para o armazenamento do seu aparelho.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag">Rede Local</span> Envio Rápido por QR e Festa Sincronizada</h3>
+        <p>Quando você usa a transferência de músicas via QR ou a sincronização de festa por Wi-Fi local, o Onda Player cria um servidor local temporário na sua rede Wi-Fi ou ponto de acesso para que dispositivos próximos escolhidos por você se conectem diretamente. Os arquivos transferidos na rede local não passam pelos servidores da PtrtravTech.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag blue">Análise</span> Dados de Uso — Coletados via Firebase Analytics e Remote Config</h3>
+        <p>Utilizamos o <strong>Google Firebase Analytics</strong> e o <strong>Firebase Remote Config</strong> para entender como os usuários utilizam o aplicativo e gerenciar configurações de recursos. O Firebase pode coletar automaticamente:</p>
+        <ul>
+          <li>Duração e frequência das sessões e eventos de uso de recursos</li>
+          <li>Modelo do dispositivo, versão do sistema operacional, versão do app e idioma</li>
+          <li>Região geográfica aproximada (nível de país, sem localização GPS precisa)</li>
+          <li>Identificador de instalação do Firebase para entrega de configurações remotas</li>
+        </ul>
+        <p>Esses dados são agregados e pseudonimizados, usados apenas para melhorar o desempenho e a experiência do usuário. Processados pela Google LLC sob a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag orange">Relatórios de Falhas</span> Dados de Falhas — Coletados via Firebase Crashlytics</h3>
+        <p>Utilizamos o <strong>Firebase Crashlytics</strong> para detectar e diagnosticar falhas automaticamente. O Crashlytics pode coletar:</p>
+        <ul>
+          <li>Rastreamentos de pilha (stack traces) e registros de erro no momento da falha</li>
+          <li>Modelo do dispositivo, versão do sistema operacional e versão do app</li>
+          <li>Um ID de instalação gerado aleatoriamente (não vinculado à sua identidade)</li>
+        </ul>
+        <p>Esses dados servem apenas para corrigir bugs e melhorar a estabilidade. Nenhuma informação pessoal identificável ou conteúdo de mídia é incluído nos relatórios.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag red">Publicidade</span> Dados de Anúncios — Coletados via Google AdMob</h3>
+        <p>O Onda Player exibe anúncios fornecidos pelo <strong>Google AdMob</strong>, incluindo banners, anúncios de abertura e anúncios intersticiais. O AdMob pode coletar:</p>
+        <ul>
+          <li>ID de publicidade do Android (Ad ID) para exibir anúncios personalizados ou não personalizados</li>
+          <li>Dados de interação com anúncios (visualizações e cliques)</li>
+          <li>Informações de dispositivo e rede para entrega de anúncios e prevenção a fraudes</li>
+          <li>Endereço IP (usado para estimar região aproximada para relevância dos anúncios)</li>
+        </ul>
+        <p>Você pode desativar anúncios personalizados redefinindo ou excluindo seu ID de publicidade em <strong>Configurações → Privacidade → Anúncios</strong> (Android). Veja mais opções em <a href="https://support.google.com/ads/answer/2662922" target="_blank" rel="noopener">Configurações de Anúncios do Google</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Permissões Solicitadas</h2>
+      <table>
+        <tr><th>Permissão</th><th>Finalidade</th></tr>
+        <tr><td>Áudio, Vídeo, Fotos / Armazenamento</td><td>Usada para escanear, reproduzir, organizar, importar para o Cofre Privado e (somente mediante sua confirmação no diálogo do sistema Android) excluir arquivos de mídia locais.</td></tr>
+        <tr><td>Notificações</td><td>Usada para exibir controles de reprodução e alertas opcionais quando novas músicas forem detectadas no dispositivo.</td></tr>
+        <tr><td>Serviço em Primeiro Plano e Wake Lock</td><td>Necessária para manter a reprodução de música e os controles na tela de bloqueio funcionando em segundo plano.</td></tr>
+        <tr><td>Ignorar Otimizações de Bateria (opcional)</td><td>Solicitada apenas se você ativar, para evitar que o Android interrompa a reprodução em segundo plano.</td></tr>
+        <tr><td>Internet e Estado de Rede / Wi-Fi</td><td>Usada para carregar anúncios (Google AdMob), Firebase Analytics/Crashlytics/Remote Config, reprodução opcional de podcasts, download único do modelo de IA de separação vocal e compartilhamento local via Wi-Fi.</td></tr>
+      </table>
+      <p><strong>Não</strong> solicitamos acesso aos seus contatos, localização GPS precisa, câmera, microfone, SMS ou registros de chamadas.</p>
+    </section>
+
+    <section>
+      <h2>4. Como Utilizamos Suas Informações</h2>
+      <ul>
+        <li>Para operar os recursos principais do Onda Player (reprodução offline, playlists, Cofre Privado e Estúdio Musical com IA local)</li>
+        <li>Para manter suas preferências, playlists, arquivos do Cofre e notas salvos com segurança no seu dispositivo</li>
+        <li>Para melhorar o desempenho, corrigir falhas e configurar recursos regionais (via Firebase)</li>
+        <li>Para exibir anúncios (via Google AdMob) que permitem oferecer o aplicativo gratuitamente</li>
+      </ul>
+      <p><strong>Não</strong> vendemos seus dados pessoais a terceiros e <strong>não</strong> utilizamos seus dados para fins diferentes dos descritos nesta política.</p>
+    </section>
+
+    <section>
+      <h2>5. Serviços de Terceiros</h2>
+      <p>O Onda Player integra os seguintes serviços de terceiros, cada um regido por sua própria política de privacidade:</p>
+      <table>
+        <tr><th>Serviço</th><th>Fornecedor</th><th>Política de Privacidade</th></tr>
+        <tr><td>Firebase Analytics</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Firebase Crashlytics</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Firebase Remote Config</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Google AdMob</td><td>Google LLC</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
+        <tr><td>Compartilhamento do sistema</td><td>Seu dispositivo</td><td>Gerenciado pelo Android quando você escolhe compartilhar um áudio</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Retenção e Exclusão de Dados</h2>
+      <p><strong>Dados locais no dispositivo</strong> (playlists, arquivos do Cofre Privado, notas e configurações) permanecem no aparelho até que você os exclua no aplicativo ou desinstale o Onda Player. Não temos acesso nem capacidade de excluir remotamente dados armazenados no seu aparelho.</p>
+      <p><strong>Dados de análise e falhas</strong> coletados pelo Firebase são retidos conforme as políticas padrão do Google (normalmente até 14 meses para o Analytics). Você pode solicitar a exclusão escrevendo para <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+      <p><strong>Dados de publicidade</strong> são gerenciados pelo Google AdMob conforme as políticas de retenção do Google.</p>
+    </section>
+
+    <section>
+      <h2>7. Como Solicitar a Exclusão dos Seus Dados</h2>
+      <div class="highlight">
+        <p><strong>Para Google Play e Segurança de Dados:</strong> Você pode solicitar a exclusão de dados pessoais associados ao uso do Onda Player processados por nós ou por nossos provedores de serviço (incluindo Google Firebase Analytics, Firebase Crashlytics e Google AdMob).</p>
+      </div>
+      <p>Para enviar uma <strong>solicitação de exclusão de dados</strong>:</p>
+      <ol>
+        <li>Envie um e-mail para <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</li>
+        <li>Use o assunto: <strong>Onda Player – Solicitação de exclusão de dados</strong>.</li>
+        <li>Descreva brevemente o que deseja excluir (por exemplo, dados de análise ou falhas) e informe seu país/região.</li>
+      </ol>
+      <p>Responderemos em até <strong>30 dias</strong> (ou no prazo exigido pela legislação aplicável, incluindo a LGPD no Brasil).</p>
+      <p><strong>Dados armazenados apenas no dispositivo:</strong> para removê-los, exclua os itens dentro do aplicativo ou desinstale o Onda Player.</p>
+      <p><strong>Dados mantidos pelo Google:</strong> você também pode gerenciar seus dados em <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">Dados e privacidade do Google</a> e <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de Anúncios</a>.</p>
+    </section>
+
+    <section>
+      <h2>8. Privacidade de Crianças</h2>
+      <p>O Onda Player não é direcionado a menores de <strong>13 anos</strong> (ou à idade mínima legal de consentimento digital em seu país). Não coletamos intencionalmente informações pessoais de crianças.</p>
+      <p>Se você é pai, mãe ou responsável e acredita que seu filho forneceu dados pessoais pelo aplicativo, entre em contato pelo e-mail <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>9. Seus Direitos e Escolhas (LGPD e outras leis)</h2>
+      <p>Nos termos da <strong>Lei Geral de Proteção de Dados (LGPD – Brasil)</strong> e demais legislações aplicáveis, você tem direito a:</p>
+      <ul>
+        <li><strong>Confirmação e acesso</strong> aos dados tratados</li>
+        <li><strong>Correção, anonimização ou exclusão</strong> de dados pessoais (consulte a <strong>Seção 7</strong>)</li>
+        <li><strong>Desativar anúncios personalizados</strong> em <strong>Configurações → Privacidade → Anúncios</strong> do Android</li>
+        <li><strong>Revogar permissões</strong> de mídia, armazenamento ou notificações a qualquer momento nas configurações do sistema</li>
+      </ul>
+      <p>Para exercer qualquer um desses direitos, escreva para <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>10. Segurança dos Dados</h2>
+      <p>Todos os dados armazenados localmente são protegidos pelos mecanismos de segurança do Android (criptografia do dispositivo e isolamento de aplicativo). Os arquivos importados para o Cofre Privado são criptografados localmente. Dados transmitidos por serviços de terceiros (Firebase, AdMob) utilizam criptografia TLS/HTTPS em trânsito.</p>
+    </section>
+
+    <section>
+      <h2>11. Alterações nesta Política</h2>
+      <p>Podemos atualizar esta Política de Privacidade periodicamente. Quando isso ocorrer, atualizaremos a "Data de vigência" no topo desta página. O uso continuado do Onda Player após alterações representa sua concordância com a política atualizada.</p>
+    </section>
+
+    <section>
+      <h2>12. Fale Conosco</h2>
+      <div class="contact-box">
+        <p style="font-size:1.05rem; font-weight:600; margin-bottom:12px;">Dúvidas ou solicitações sobre privacidade?</p>
+        <p>Desenvolvedor: <strong>PtrtravTech</strong></p>
+        <p>E-mail: <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a></p>
+        <p style="margin-top:12px; font-size:0.85rem; opacity:0.88;">Normalmente respondemos em até 5 dias úteis.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ==============================
+     SPANISH VERSION (LATAM)
+     ============================== -->
+<div id="lang-es" class="lang-section" dir="ltr" lang="es">
+  <div class="container">
+
+    <div class="version-bar">
+      📄 Versión: <span>1.0</span> &nbsp;|&nbsp; Fecha de vigencia: <span>5 de diciembre de 2026</span> &nbsp;|&nbsp; Aplicación: <span>Onda Player</span> &nbsp;|&nbsp; Desarrollador: <span>PtrtravTech</span>
+    </div>
+
+    <section>
+      <h2>1. Introducción</h2>
+      <p>Bienvenido a <strong>Onda Player</strong> (<code>com.ptrtravtech.ondaplayer</code>), desarrollado por <strong>PtrtravTech</strong>. Respetamos tu privacidad y nos comprometemos a proteger tu información personal. Esta Política de Privacidad explica qué información recopilamos, cómo la usamos y cuáles son tus derechos.</p>
+      <p>Al descargar o usar Onda Player, aceptas los términos descritos en esta política. Si no estás de acuerdo, por favor no utilices la aplicación.</p>
+      <div class="highlight">
+        <strong>Resumen clave:</strong> Onda Player es un reproductor multimedia diseñado para funcionar sin conexión. Tu música, videos, listas de reproducción, archivos de la Bóveda Privada, notas personales y análisis de audio con IA en el dispositivo (separación vocal, detección de BPM/tonalidad/acordes y extracción MIDI) se procesan y guardan <strong>únicamente en tu dispositivo</strong>. Nunca subimos tus archivos multimedia ni tu Bóveda Privada a servidores de PtrtravTech. Usamos servicios de terceros (Firebase y Google AdMob) que pueden recopilar datos limitados de uso, diagnóstico y publicidad como se detalla abajo.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Información que Recopilamos</h2>
+
+      <div class="card">
+        <h3><span class="tag green">Solo Local</span> Multimedia, Playlists y Bóveda Privada — Guardados en tu Dispositivo</h3>
+        <p>Los siguientes datos se crean o consultan exclusivamente en tu dispositivo. PtrtravTech no recopila, sube ni tiene acceso a esta información:</p>
+        <ul>
+          <li><strong>Biblioteca multimedia local</strong>: archivos de audio, video e imagen guardados en tu teléfono que decides escanear, reproducir, organizar en listas, compartir o eliminar (eliminar archivos requiere tu confirmación explícita y el permiso del sistema Android)</li>
+          <li><strong>Bóveda Privada y Notas</strong>: archivos multimedia cifrados, notas/diarios privados y el hash de tu PIN guardados en el almacenamiento privado de la app; PtrtravTech no puede acceder a tu Bóveda ni recuperar un PIN olvidado</li>
+          <li><strong>Preferencias de la app</strong>: listas de reproducción, favoritos, historial, ecualizador/efectos de sonido, idioma y tema</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag green">IA en el Dispositivo</span> Estudio Musical — 100% Local y Sin Conexión</h3>
+        <p>Onda Player incluye herramientas musicales sin conexión: separación de voz y pista instrumental con IA, reconocimiento de BPM y acordes, y transcripción de audio a MIDI.</p>
+        <ul>
+          <li>Todos los modelos de IA se ejecutan <strong>completamente en tu dispositivo</strong> (mediante LiteRT / ONNX Runtime / sherpa-onnx).</li>
+          <li>Tus archivos de audio <strong>nunca se suben</strong> a PtrtravTech ni a ningún servidor en la nube para su análisis o separación.</li>
+          <li>Si decides usar la separación vocal, la app descarga los pesos del modelo de código abierto una sola vez por HTTPS al almacenamiento de tu dispositivo.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag">Red Local</span> Envío Rápido por QR y Fiesta Sincronizada</h3>
+        <p>Cuando utilizas la transferencia por código QR o la sincronización Fiesta por Wi-Fi local, Onda Player crea un servidor local temporal en tu red Wi-Fi o zona Wi-Fi para que los dispositivos cercanos que elijas se conecten directamente. Los archivos no pasan por los servidores de PtrtravTech.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag blue">Análisis</span> Datos de Uso — Recopilados vía Firebase Analytics y Remote Config</h3>
+        <p>Usamos <strong>Google Firebase Analytics</strong> y <strong>Firebase Remote Config</strong> para comprender el uso de la app y gestionar configuraciones de funciones. Firebase puede recopilar automáticamente:</p>
+        <ul>
+          <li>Duración y frecuencia de sesiones y eventos de uso de funciones</li>
+          <li>Modelo de dispositivo, versión del sistema operativo, versión de la app e idioma</li>
+          <li>Región geográfica aproximada (a nivel de país, nunca ubicación GPS precisa)</li>
+          <li>Identificador de instalación de Firebase para parámetros de configuración remota</li>
+        </ul>
+        <p>Estos datos son agregados y seudonimizados, usados únicamente para mejorar el rendimiento y la experiencia. Procesados por Google LLC según la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag orange">Informes de Fallos</span> Datos de Errores — Recopilados vía Firebase Crashlytics</h3>
+        <p>Usamos <strong>Firebase Crashlytics</strong> para detectar y corregir cierres inesperados. Crashlytics puede recopilar:</p>
+        <ul>
+          <li>Trazas de pila (stack traces) y registros de error al producirse un fallo</li>
+          <li>Modelo del dispositivo, versión del sistema operativo y versión de la app</li>
+          <li>Un ID de instalación aleatorio (no vinculado a tu identidad personal)</li>
+        </ul>
+        <p>Estos datos se utilizan solo para corregir errores y mejorar la estabilidad. No contienen información personal identificable ni contenido multimedia.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag red">Publicidad</span> Datos Publicitarios — Recopilados vía Google AdMob</h3>
+        <p>Onda Player muestra anuncios proporcionados por <strong>Google AdMob</strong>, incluidos banners, anuncios de apertura e intersticiales. AdMob puede recopilar:</p>
+        <ul>
+          <li>ID de publicidad de Android (Ad ID) para anuncios personalizados o no personalizados</li>
+          <li>Datos de interacción con anuncios (impresiones y clics)</li>
+          <li>Información del dispositivo y la red para la entrega de anuncios y prevención de fraude</li>
+          <li>Dirección IP (para estimar la región aproximada de relevancia)</li>
+        </ul>
+        <p>Puedes desactivar los anuncios personalizados restableciendo o eliminando tu ID de publicidad en <strong>Ajustes → Privacidad → Anuncios</strong> (Android). Consulta más opciones en <a href="https://support.google.com/ads/answer/2662922" target="_blank" rel="noopener">Configuración de anuncios de Google</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Permisos que Solicitamos</h2>
+      <table>
+        <tr><th>Permiso</th><th>Propósito</th></tr>
+        <tr><td>Audio, Video, Fotos / Almacenamiento</td><td>Para escanear, reproducir, organizar, importar a la Bóveda Privada y (solo tras tu confirmación en el diálogo del sistema Android) eliminar archivos multimedia locales.</td></tr>
+        <tr><td>Notificaciones</td><td>Para mostrar controles de reproducción y avisos opcionales cuando se detecten nuevas canciones descargadas.</td></tr>
+        <tr><td>Servicio en Primer Plano y Wake Lock</td><td>Necesario para mantener la reproducción de música y los controles en la pantalla de bloqueo en segundo plano.</td></tr>
+        <tr><td>Ignorar Optimizaciones de Batería (opcional)</td><td>Se solicita solo si lo activas, para ayudar a evitar que Android detenga la reproducción en segundo plano.</td></tr>
+        <tr><td>Internet y Estado de Red / Wi-Fi</td><td>Para cargar anuncios (Google AdMob), Firebase Analytics/Crashlytics/Remote Config, reproducción opcional de podcasts, descarga única del modelo local de separación vocal y transferencia local por Wi-Fi.</td></tr>
+      </table>
+      <p><strong>No</strong> solicitamos acceso a tus contactos, ubicación GPS precisa, cámara, micrófono, SMS ni registro de llamadas.</p>
+    </section>
+
+    <section>
+      <h2>4. Cómo Usamos tu Información</h2>
+      <ul>
+        <li>Para ofrecer y operar las funciones principales de Onda Player (reproducción sin conexión, listas, Bóveda Privada y Estudio Musical con IA local)</li>
+        <li>Para conservar de forma segura tus listas, archivos de la Bóveda y notas en tu dispositivo</li>
+        <li>Para mejorar el rendimiento, corregir fallos y configurar funciones regionales (vía Firebase)</li>
+        <li>Para mostrar anuncios (vía Google AdMob) que permiten mantener la app gratuita</li>
+      </ul>
+      <p><strong>No</strong> vendemos tus datos personales a terceros ni los usamos para fines distintos a los descritos en esta política.</p>
+    </section>
+
+    <section>
+      <h2>5. Servicios de Terceros</h2>
+      <p>Onda Player integra los siguientes servicios de terceros, cada uno con su propia política de privacidad:</p>
+      <table>
+        <tr><th>Servicio</th><th>Proveedor</th><th>Política de Privacidad</th></tr>
+        <tr><td>Firebase Analytics</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Firebase Crashlytics</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Firebase Remote Config</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Google AdMob</td><td>Google LLC</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
+        <tr><td>Compartir del sistema</td><td>Tu dispositivo</td><td>Gestionado por Android cuando eliges compartir un archivo de audio</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Retención y Eliminación de Datos</h2>
+      <p><strong>Datos en tu dispositivo</strong> (listas, archivos de la Bóveda Privada, notas y ajustes) permanecen en tu dispositivo hasta que los elimines en la app o desinstales Onda Player. No podemos acceder ni eliminar de forma remota los datos guardados en tu teléfono.</p>
+      <p><strong>Datos de análisis y fallos</strong> recopilados por Firebase se conservan según las políticas estándar de Google (normalmente hasta 14 meses para Analytics). Puedes solicitar su eliminación escribiendo a <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+      <p><strong>Datos publicitarios</strong> son administrados por Google AdMob según las políticas de Google.</p>
+    </section>
+
+    <section>
+      <h2>7. Cómo Solicitar la Eliminación de tus Datos</h2>
+      <div class="highlight">
+        <p><strong>Para Google Play y Seguridad de Datos:</strong> Puedes solicitar la eliminación de los datos personales asociados a tu uso de Onda Player procesados por nosotros o nuestros proveedores (incluidos Google Firebase Analytics, Firebase Crashlytics y Google AdMob).</p>
+      </div>
+      <p>Para enviar una <strong>solicitud de eliminación de datos</strong>:</p>
+      <ol>
+        <li>Envía un correo a <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</li>
+        <li>Usa como asunto: <strong>Onda Player – Solicitud de eliminación de datos</strong>.</li>
+        <li>Describe brevemente qué deseas eliminar (por ejemplo, datos de análisis o fallos) e indica tu país/región.</li>
+      </ol>
+      <p>Responderemos en un plazo máximo de <strong>30 días</strong> según la ley aplicable.</p>
+      <p><strong>Datos guardados solo en tu dispositivo:</strong> elimínalos directamente en la app o desinstala Onda Player.</p>
+      <p><strong>Datos gestionados por Google:</strong> también puedes administrarlos en <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">Datos y privacidad de Google</a> y <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configuración de anuncios</a>.</p>
+    </section>
+
+    <section>
+      <h2>8. Privacidad de Menores</h2>
+      <p>Onda Player no está dirigido a menores de <strong>13 años</strong> (o la edad mínima de consentimiento digital aplicable en tu país). No recopilamos intencionalmente información personal de menores.</p>
+      <p>Si eres padre, madre o tutor y crees que tu hijo ha proporcionado información personal mediante la app, escríbenos a <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>9. Tus Derechos y Opciones</h2>
+      <p>Según tu país de residencia, puedes ejercer los siguientes derechos:</p>
+      <ul>
+        <li><strong>Acceso y rectificación:</strong> solicitar información sobre los datos tratados.</li>
+        <li><strong>Eliminación:</strong> solicitar la eliminación de tus datos (ver <strong>Sección 7</strong>).</li>
+        <li><strong>Desactivar anuncios personalizados:</strong> en <strong>Ajustes → Privacidad → Anuncios</strong> de tu dispositivo Android.</li>
+        <li><strong>Revocar permisos:</strong> puedes revocar los permisos de almacenamiento, multimedia o notificaciones en cualquier momento en los ajustes de Android.</li>
+      </ul>
+      <p>Para ejercer cualquiera de estos derechos, contáctanos en <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>. Responderemos en un plazo de 30 días.</p>
+    </section>
+
+    <section>
+      <h2>10. Seguridad de los Datos</h2>
+      <p>Todos los datos almacenados localmente están protegidos por la seguridad integrada de Android (cifrado del dispositivo y aislamiento de aplicaciones). Los archivos importados a la Bóveda Privada se cifran localmente antes de guardarse. Los datos transmitidos por terceros (Firebase, AdMob) viajan cifrados mediante TLS/HTTPS.</p>
+    </section>
+
+    <section>
+      <h2>11. Cambios a esta Política</h2>
+      <p>Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar cambios en la app o en la ley aplicable. Cuando lo hagamos, actualizaremos la "Fecha de vigencia" en la parte superior. El uso continuado de Onda Player tras los cambios implica la aceptación de la política actualizada.</p>
+    </section>
+
+    <section>
+      <h2>12. Contáctanos</h2>
+      <div class="contact-box">
+        <p style="font-size:1.05rem; font-weight:600; margin-bottom:12px;">¿Preguntas o comentarios sobre esta Política de Privacidad?</p>
+        <p>Desarrollador: <strong>PtrtravTech</strong></p>
+        <p>Correo: <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a></p>
+        <p style="margin-top:12px; font-size:0.85rem; opacity:0.88;">Normalmente respondemos en un plazo de 5 días hábiles.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ==============================
+     ARABIC VERSION (MENA / RTL)
+     ============================== -->
+<div id="lang-ar" class="lang-section" dir="rtl" lang="ar">
+  <div class="container">
+
+    <div class="version-bar">
+      📄 الإصدار: <span>1.0</span> &nbsp;|&nbsp; تاريخ السريان: <span>5 ديسمبر 2026</span> &nbsp;|&nbsp; التطبيق: <span>Onda Player</span> &nbsp;|&nbsp; المطور: <span>PtrtravTech</span>
+    </div>
+
+    <section>
+      <h2>1. مقدمة</h2>
+      <p>مرحبًا بك في <strong>Onda Player</strong> (<code>com.ptrtravtech.ondaplayer</code>)، المطوّر من قِبل <strong>PtrtravTech</strong>. نحن نحترم خصوصيتك ونلتزم بحماية معلوماتك الشخصية. توضح سياسة الخصوصية هذه المعلومات التي نجمعها، وكيفية استخدامها، وحقوقك تجاهها.</p>
+      <p>بتنزيلك أو استخدامك لتطبيق Onda Player، فإنك توافق على الشروط الموضحة في هذه السياسة. إذا كنت لا توافق، يُرجى عدم استخدام التطبيق.</p>
+      <div class="highlight">
+        <strong>ملخص أساسي:</strong> تطبيق Onda Player هو مشغّل وسائط يعمل محليًا بدون إنترنت. تُعالج وتُخزّن ملفات الموسيقى والفيديو وقوائم التشغيل وملفات الخزنة الخاصة والملاحظات وأدوات الذكاء الاصطناعي الصوتية (فصل الصوت والموسيقى، اكتشاف الإيقاع BPM والكوردات، والتحويل إلى MIDI) <strong>على جهازك فقط</strong>. نحن لا نرفع ملفاتك أو محتوى الخزنة الخاصة إلى خوادم PtrtravTech مطلقًا. نستخدم خدمات خارجية (Firebase وGoogle AdMob) قد تجمع بيانات محدودة للاستخدام والتشخيص والإعلانات كما هو موضح أدناه.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. المعلومات التي نجمعها</h2>
+
+      <div class="card">
+        <h3><span class="tag green">محلي فقط</span> الوسائط وقوائم التشغيل والخزنة الخاصة — مخزّنة على جهازك</h3>
+        <p>يتم الوصول إلى البيانات التالية أو إنشاؤها حصريًا على جهازك، ولا تملك PtrtravTech أي وصول إليها:</p>
+        <ul>
+          <li><strong>مكتبة الوسائط المحلية</strong>: ملفات الصوت والفيديو والصور على جهازك التي تختار تشغيلها أو تنظيمها أو مشاركتها أو حذفها (يتطلب الحذف تأكيدك الصريح وإذن نظام Android)</li>
+          <li><strong>الخزنة الخاصة والملاحظات</strong>: الملفات المشفرة والملاحظات الخاصة وتجزئة الرمز السري (PIN) المحفوظة داخل التخزين الخاص بالتطبيق؛ لا تستطيع PtrtravTech الوصول إليها أو استعادة رمز PIN المنسي</li>
+          <li><strong>تفضيلات التطبيق</strong>: قوائم التشغيل، المفضلة، سجل التشغيل، إعدادات المعادل الصوتي، اللغة والمظهر</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag green">ذكاء اصطناعي محلي</span> استوديو الموسيقى — يعمل 100% على جهازك</h3>
+        <p>يوفر Onda Player أدوات تحليل موسيقي دون إنترنت مثل فصل الصوت والموسيقى، والتعرف على BPM والكوردات، واستخراج MIDI.</p>
+        <ul>
+          <li>تعمل جميع نماذج الذكاء الاصطناعي <strong>بالكامل على جهازك</strong> (عبر LiteRT / ONNX Runtime / sherpa-onnx).</li>
+          <li><strong>لا يتم رفع ملفاتك الصوتية أبدًا</strong> إلى PtrtravTech أو أي خادم سحابي للتحليل أو الفصل.</li>
+          <li>عند اختيارك استخدام ميزة فصل الصوت، يقوم التطبيق بتنزيل ملف النموذج مفتوح المصدر مرة واحدة عبر HTTPS إلى جهازك.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag">شبكة محلية</span> النقل السريع عبر QR ومزامنة الحفلة</h3>
+        <p>عند استخدام نقل الصوت عبر رمز QR أو مزامنة الحفلة عبر Wi-Fi المحلي، ينشئ التطبيق خادمًا محليًا مؤقتًا على شبكتك ليتصل به الجهاز القريب مباشرة دون المرور عبر خوادم PtrtravTech.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag blue">التحليلات</span> بيانات الاستخدام — عبر Firebase Analytics وRemote Config</h3>
+        <p>نستخدم <strong>Google Firebase Analytics</strong> و<strong>Firebase Remote Config</strong> لفهم كيفية استخدام التطبيق وإدارة إعدادات الميزات. قد يجمع Firebase تلقائيًا:</p>
+        <ul>
+          <li>مدة الجلسات وتكرارها وأحداث استخدام الميزات</li>
+          <li>طراز الجهاز وإصدار النظام وإصدار التطبيق ولغة الجهاز</li>
+          <li>المنطقة الجغرافية العامة (مستوى الدولة فقط، وليس الموقع الدقيق GPS)</li>
+          <li>معرّف تثبيت Firebase لتسليم إعدادات التهيئة عن بُعد</li>
+        </ul>
+        <p>تُعالج هذه البيانات بشكل مجمّع ومجهول الهوية بواسطة Google LLC وفقًا <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">لسياسة خصوصية Google</a>.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag orange">تقارير الأعطال</span> بيانات الأعطال — عبر Firebase Crashlytics</h3>
+        <p>نستخدم <strong>Firebase Crashlytics</strong> لاكتشاف الأعطال وتشخيصها تلقائيًا. قد يجمع Crashlytics سجلات الأخطاء وطراز الجهاز وإصدار النظام والتطبيق ومعرّف تثبيت عشوائي، دون تضمين أي معلومات شخصية أو محتوى ملفات الوسائط.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag red">الإعلانات</span> بيانات الإعلانات — عبر Google AdMob</h3>
+        <p>يعرض Onda Player إعلانات عبر <strong>Google AdMob</strong> (إعلانات الشريط وفتح التطبيق والإعلانات البينية). قد يجمع AdMob معرّف الإعلانات (Android Ad ID) وبيانات التفاعل ومعلومات الجهاز والشبكة وعنوان IP لتقدير المنطقة التقريبية.</p>
+        <p>يمكنك إلغاء تخصيص الإعلانات عبر <strong>الإعدادات ← الخصوصية ← الإعلانات</strong> على جهاز Android، أو عبر <a href="https://support.google.com/ads/answer/2662922" target="_blank" rel="noopener">إعدادات إعلانات Google</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. الأذونات التي نطلبها</h2>
+      <table>
+        <tr><th>الإذن</th><th>الغرض</th></tr>
+        <tr><td>الصوت والفيديو والصور / التخزين</td><td>لمسح وتشغيل وتنظيم الوسائط المحلية واستيرادها للخزنة الخاصة، وحذفها فقط بعد تأكيدك الصريح عبر نافذة نظام Android.</td></tr>
+        <tr><td>الإشعارات</td><td>لعرض عناصر التحكم بالتشغيل وتنبيهات اختيارية عند اكتشاف ملفات صوتية جديدة.</td></tr>
+        <tr><td>الخدمة في المقدمة وWake Lock</td><td>لضمان استمرار تشغيل الموسيقى وعناصر التحكم بشاشة القفل بسلاسة في الخلفية.</td></tr>
+        <tr><td>تجاهل تحسينات البطارية (اختياري)</td><td>يُطلب فقط عند تفعيلك له للمساعدة في منع توقف التشغيل في الخلفية.</td></tr>
+        <tr><td>الإنترنت وحالة الشبكة / Wi-Fi</td><td>لتحميل الإعلانات (Google AdMob) وخدمات Firebase وتشغيل البودكاست الاختياري وتنزيل نموذج فصل الصوت والمشاركة المحلية عبر Wi-Fi.</td></tr>
+      </table>
+      <p>نحن <strong>لا</strong> نطلب الوصول إلى جهات الاتصال أو موقع GPS الدقيق أو الكاميرا أو الميكروفون أو الرسائل النصية أو سجل المكالمات.</p>
+    </section>
+
+    <section>
+      <h2>4. كيفية استخدام معلوماتك</h2>
+      <ul>
+        <li>لتشغيل الميزات الأساسية للتطبيق (التشغيل دون إنترنت، قوائم التشغيل، الخزنة الخاصة، واستوديو الذكاء الاصطناعي المحلي)</li>
+        <li>لتحسين الأداء وإصلاح الأعطال وإدارة الإعدادات الإقليمية (عبر Firebase)</li>
+        <li>لعرض الإعلانات (عبر Google AdMob) لدعم توفير التطبيق مجانًا</li>
+      </ul>
+      <p>نحن <strong>لا</strong> نبيع بياناتك الشخصية لأي طرف ثالث ولا نستخدمها لأغراض خارج هذه السياسة.</p>
+    </section>
+
+    <section>
+      <h2>5. خدمات الطرف الثالث</h2>
+      <table>
+        <tr><th>الخدمة</th><th>المزوّد</th><th>سياسة الخصوصية</th></tr>
+        <tr><td>Firebase Analytics</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Firebase Crashlytics</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Firebase Remote Config</td><td>Google LLC</td><td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
+        <tr><td>Google AdMob</td><td>Google LLC</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. الاحتفاظ بالبيانات وحذفها</h2>
+      <p><strong>البيانات المحلية على جهازك</strong> تبقى حتى تقوم بحذفها داخل التطبيق أو إلغاء تثبيت Onda Player. يتم الاحتفاظ ببيانات Firebase وAdMob وفقًا لسياسات Google القياسية.</p>
+    </section>
+
+    <section>
+      <h2>7. كيفية طلب حذف بياناتك</h2>
+      <div class="highlight">
+        <p><strong>لإفصاحات Google Play وأمان البيانات:</strong> يمكنك طلب حذف البيانات الشخصية المرتبطة باستخدامك لتطبيق Onda Player عبر إرسال بريد إلكتروني إلى <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a> بعنوان <strong>Onda Player – Data deletion request</strong> مع ذكر بلدك ونوع البيانات المطلوب حذفها. سنرد خلال <strong>30 يومًا</strong>.</p>
+      </div>
+      <p>البيانات المخزنة محليًا فقط على جهازك ليست على خوادمنا؛ لإزالتها احذفها داخل التطبيق أو قم بإلغاء تثبيت Onda Player.</p>
+    </section>
+
+    <section>
+      <h2>8. خصوصية الأطفال</h2>
+      <p>لا يستهدف Onda Player الأطفال دون سن <strong>13 عامًا</strong> (أو السن القانوني للموافقة الرقمية في بلدك). إذا كنت ولي أمر وتعتقد أن طفلك قدّم بيانات شخصية عبر التطبيق، يرجى التواصل معنا عبر <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>9. حقوقك وخياراتك</h2>
+      <p>تتمتع بحقوق الوصول والتصحيح والحذف وإلغاء الإعلانات المخصصة وسحب أذونات التطبيق في أي وقت، وفقًا لقوانين حماية البيانات المعمول بها في بلدك (بما في ذلك نظام حماية البيانات الشخصية في السعودية PDPL والإمارات وغيرها). للتواصل: <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>10. أمن البيانات</h2>
+      <p>تُحمى البيانات المحلية بآليات أمان Android (تشفير الجهاز وعزل التطبيقات)، وتُشفّر ملفات الخزنة الخاصة محليًا. كما تُشفّر البيانات المرسلة عبر Firebase وAdMob باستخدام بروتوكول TLS/HTTPS.</p>
+    </section>
+
+    <section>
+      <h2>11. التغييرات على هذه السياسة</h2>
+      <p>قد نحدّث سياسة الخصوصية هذه من وقت لآخر مع تحديث «تاريخ السريان» أعلى الصفحة. استمرارك في استخدام التطبيق يعني قبولك للسياسة المحدّثة.</p>
+    </section>
+
+    <section>
+      <h2>12. تواصل معنا</h2>
+      <div class="contact-box">
+        <p style="font-size:1.05rem; font-weight:600; margin-bottom:12px;">هل لديك أسئلة حول سياسة الخصوصية؟</p>
+        <p>المطور: <strong>PtrtravTech</strong></p>
+        <p>البريد الإلكتروني: <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a></p>
+        <p style="margin-top:12px; font-size:0.85rem; opacity:0.88;">نرد عادةً خلال 5 أيام عمل.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ==============================
      CHINESE VERSION
      ============================== -->
-<div id="lang-zh" class="lang-section">
+<div id="lang-zh" class="lang-section" dir="ltr" lang="zh">
   <div class="container">
 
     <div class="version-bar">
@@ -530,7 +1053,7 @@
         <li><strong>退出个性化广告：</strong>前往设备的<strong>「设置 → 隐私 → 广告」</strong>重置或删除广告 ID。</li>
         <li><strong>撤回权限：</strong>您可随时在 Android 系统设置中撤回媒体、存储或通知权限。</li>
       </ul>
-      <p><strong>欧洲经济区（EEA）</strong>居民根据《通用数据保护条例》（GDPR）享有反对处理权与数据可携权；<strong>美国加利福尼亚州</strong>居民根据 CCPA 享有知情权和退出个人信息销售权（我们不出售个人信息）；<strong>巴西</strong>居民根据 LGPD 享有相应数据权利。</p>
+      <p><strong>巴西</strong>居民享有 <strong>LGPD</strong> 项下权利；<strong>印度</strong>居民享有 <strong>DPDP 法案</strong>项下权利；<strong>中东和北非地区</strong>（含沙特 PDPL、阿联酋 PDPL）、<strong>欧洲经济区（GDPR）</strong>及<strong>加利福尼亚州（CCPA）</strong>居民均享有各自当地数据保护法赋予的权利。我们不出售个人信息。</p>
       <p>如需行使上述任何权利，请通过 <a href="mailto:ptrtravtech@gmail.com">ptrtravtech@gmail.com</a> 与我们联系，我们将在 30 天内予以回复。</p>
     </section>
 
@@ -564,12 +1087,33 @@
 </footer>
 
 <script>
-  function switchLang(lang, btn) {
+  const SUPPORTED_LANGS = ['en', 'pt', 'es', 'ar', 'zh'];
+  function switchLang(lang) {
+    if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
     document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById('lang-' + lang).classList.add('active');
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.lang-btn').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+    });
+    const target = document.getElementById('lang-' + lang);
+    if (target) target.classList.add('active');
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }
+
+  (function initLang() {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = (params.get('lang') || '').toLowerCase().split('-')[0];
+    if (SUPPORTED_LANGS.includes(paramLang)) {
+      switchLang(paramLang);
+      return;
+    }
+    const navLang = (navigator.language || 'en').toLowerCase().split('-')[0];
+    if (SUPPORTED_LANGS.includes(navLang)) {
+      switchLang(navLang);
+      return;
+    }
+    switchLang('en');
+  })();
 </script>
 
 </body>
